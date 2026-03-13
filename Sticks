@@ -1,0 +1,48 @@
+from os import system 
+player1 = [1, 1]
+player2 = [1, 1]
+
+players = [player1, player2]
+
+def turn():
+    action = input("SPLIT (S) or ATTACk (A): ").upper()
+    if action not in ("S", "A", "ATTACk", "SPLIT"):
+        print("Not Valid! Try Again!")
+        return turn()
+    if action in ("S", "SPLIT"):
+        split()
+    elif action in ("A", "ATTACK"):
+        attack()
+
+def split():
+    on_left = input(f"\nYou have {players[0][0]} fingers on your left hand \nand {players[0][1]} fingers on your right hand. \n\nHow many finger do you want on your left hand? ")
+    total = sum(players[0])
+    if not on_left.isnumeric():
+        return split()
+    on_left = int(on_left)
+    # if on_left not in range(min(5, total)):
+    if on_left > total or on_left > 4:
+        return split()
+    players[0][0] = on_left
+    players[0][1] = total - on_left
+
+def attack():
+    attacker = input(f"\nYou have {players[0][0]} fingers on your left (0) hand  \nand {players[0][1]} fingers on your right (1) hand.\n\nWhat hand would you like to use? ")
+    defender = input(f"\nYour opponent's left (0) hand has {players[1][0]} fingers . \nYour opponent's right (1) hand has {players[1][1]} fingers.\n\nWhat hand would you like to attack? ")
+    if not attacker.isnumeric() and not defender.isnumeric():
+        return attack()
+    hit = players[1][int(defender)] + players[0][int(attacker)]
+    if players[1][int(defender)] + players[0][int(attacker)] > 4:
+        hit = 0  
+    players[1][int(defender)] = hit
+
+
+while True:
+    system("cls")
+    print(f"Player 1: {player1}")
+    print(f"Player 2: {player2}")
+    if player1 is players[0]:
+        print("\nPlayer 1's Turn")
+    else: print("\nPlayer 2's Turn")
+    players.reverse()
+    turn()
